@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Construyo, practico y aprendo - Proyecto Laboral 2026-2027</title>
+
+  <!-- Google Fonts & Vendor CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      /* ANIMACIÓN POTENTE TIPO EXPLOSIÓN PARA LAS TARJETAS */
+    .page-section .card, 
+    .page-section [class*="card-custom"] {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    }
+
+    .page-section .card:hover, 
+    .page-section [class*="card-custom"]:hover {
+      transform: translateY(-12px) scale(1.06) rotate(1deg) !important;
+      box-shadow: 0 20px 35px rgba(140, 42, 69, 0.35), 0 0 15px rgba(85, 121, 103, 0.3) !important;
+      z-index: 10;
+    }
+      font-family: 'Roboto', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ENCABEZADO CENTRADO */
+    .header-top {
+      background-color: #ffffff;
+      padding: 20px 20px 15px 20px;
+      text-align: center;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      color: #777;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .main-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #7a6e69;
+      letter-spacing: 2px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    /* BARRA DE NAVEGACIÓN MARRÓN OSCURO */
+    .custom-navbar {
+      background-color: #4a342e;
+      padding: 0;
+      width: 100%;
+    }
+
+    .custom-navbar .nav-link {
+      color: #ffffff !important;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 12px 20px !important;
+      text-transform: uppercase;
+      transition: background-color 0.3s;
+      cursor: pointer;
+    }
+
+    .custom-navbar .nav-link:hover,
+    .custom-navbar .nav-link.active {
+      background-color: #36241f;
+    }
+
+    /* CONTENEDOR DE VIDEO */
+    .hero-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      background-color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero-container .carousel,
+    .hero-container .carousel-inner,
+    .hero-container .carousel-item {
+      height: 100%;
+      width: 100%;
+    }
+
+    .hero-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* CLASE PARA OCULTAR SECCIONES QUE NO ESTÉN ACTIVAS */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active-section {
+      display: block;
+    }
+
+    /* ESTILOS DE SECCIÓN INFORMACIÓN / PROBLEMÁTICA */
+    .section-problem {
+      background-color: #edd2c4;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .problem-badge {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #6d5852;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .problem-question {
+      font-size: 24px;
+      color: #8c736c;
+      letter-spacing: 1.5px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .problem-text {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #4a342e;
+      font-size: 15px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .info-card {
+      background-color: #ffffff;
+      border: 1px solid #e2d7d2;
+      border-radius: 8px;
+      padding: 25px;
+      height: 100%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .info-card h3 {
+      color: #4a342e;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* ESTILOS GENERALES DE CONTENIDO DE ACTIVIDADES */
+    .content-section {
+      padding: 40px 20px;
+      background-color: #fcfbfa;
+    }
+
+    .card-custom {
+      border: 1px solid #e8dfd8;
+      border-radius: 12px;
+      background-color: #ffffff;
+      padding: 30px;
+      height: 100%;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .card-custom h4 {
+      color: #4a342e;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* FONDOS SUAVES Y CLAROS POR MATERIA Y ACTIVIDAD */
+    .card-lectura {
+      background-color: #f7f3f0;
+      border-left: 5px solid #8c736c;
+    }
+
+    .card-matematicas {
+      background-color: #f0f4f8;
+      border-left: 5px solid #4a7c59;
+    }
+
+    .card-comunicacion {
+      background-color: #fdf6ed;
+      border-left: 5px solid #d97724;
+    }
+
+    .card-ingles {
+      background-color: #f4f0f8;
+      border-left: 5px solid #6b5b95;
+    }
+
+    .card-ciencias {
+      background-color: #edf7f2;
+      border-left: 5px solid #2e7d32;
+    }
+
+    .card-humanidades {
+      background-color: #fcf0f2;
+      border-left: 5px solid #c25975;
+    }
+
+    .instruction-box {
+      background-color: #ffffff;
+      border-left: 4px solid #4a342e;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #495057;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .reading-box {
+      background-color: #ffffff;
+      border: 1px solid #e2d7d2;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .quiz-options .btn-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 10px;
+      background-color: #ffffff;
+      border: 1px solid #dcd6d0;
+      color: #333;
+      padding: 12px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .quiz-options .btn-option:hover {
+      background-color: #eae3dc;
+      border-color: #4a342e;
+    }
+
+    .feedback-msg {
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+
+    .feedback-correct {
+      background-color: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .feedback-incorrect {
+      background-color: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    /* ESTILO PARA LAS IMÁGENES COMPLETAS */
+    .image-sheet {
+      max-width: 100%;
+      max-height: 600px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border: 2px solid #e2d7d2;
+    }
+
+    /* NUEVOS ESTILOS PARA ENCABEZADOS DE MATERIAS MEJORADOS */
+    .subject-hero {
+      background: linear-gradient(135deg, #4a342e 0%, #36241f 100%);
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 4px solid #d97724;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    
+    .subject-hero .badge-semestre {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffecd1;
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .subject-hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background-color: #36241f;
+      color: #ffffff;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- REPRODUCTOR DE AUDIO AUTOMÁTICO Y EN BUCLE -->
+  <audio autoplay loop>
+    <source src="assets/img/tu_audio.m4a" type="audio/mp4">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <!-- ENCABEZADO CENTRADO -->
+  <header class="header-top">
+    <div class="sub-title">Proyecto Laboral Semestre 2026-2027</div>
+    <h1 class="main-title">Construyo, practico y aprendo</h1>
+  </header>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+    <div class="container-fluid justify-content-center p-0">
+      <ul class="navbar-nav d-flex flex-row gap-2">
+        <li class="nav-item">
+          <a class="nav-link active" onclick="showSection('sec-inicio', this)">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showSection('sec-informacion', this)">Información</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showSection('sec-galeria', this)">Galería</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showSection('sec-comprension', this)">Comprensión Lectora</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showSection('sec-pensamiento', this)">Pensamiento Matemático</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showSection('sec-materias', this)">Materias Tercer Semestre</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN 1: INICIO (CARRUSEL DE VIDEOS) -->
+  <section id="sec-inicio" class="page-section active-section">
+    <div class="hero-container container-fluid p-0">
+      <div id="carruselVideos" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+        
+        <div class="carousel-indicators" style="z-index: 10;">
+          <button type="button" data-bs-target="#carruselVideos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Video 1"></button>
+          <button type="button" data-bs-target="#carruselVideos" data-bs-slide-to="1" aria-label="Video 2"></button>
+        <button type="button" data-bs-target="#carruselVideos" data-bs-slide-to="2" aria-label="Video 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/libro.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-item">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/2.mp4" type="video/mp4">
+            </video>
+          </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/trini.mp4" type="video/mp4">
+            </video>
+          </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselVideos" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselVideos" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: INFORMACIÓN Y PROBLEMÁTICA -->
+  <section id="sec-informacion" class="page-section">
+    <div class="section-problem">
+      <div class="problem-badge">Problemática</div>
+      <h2 class="problem-question">¿Por qué nace este proyecto?</h2>
+      <p class="problem-text">
+        La disminución del aprovechamiento académico, la baja comprensión lectora y la apatía estudiantil son factores que ponen en riesgo el desempeño escolar y profesional de los estudiantes del plantel. Por ello, es pertinente el diseño de un sitio web como herramienta para el refuerzo educativo que coadyuve al mejoramiento de los indicadores académicos.
+      </p>
+
+      <div class="container mt-5 text-start">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-bullseye text-primary fs-3 me-2"></i>
+                <h3 class="m-0">Propósito del Proyecto</h3>
+              </div>
+              <p class="text-secondary small leading-relaxed mb-0">
+                Los estudiantes de la carrera técnico en programación codificarán un framework mediante la aplicación de metodologías ágiles, que promueva el fortalecimiento académico de los contenidos abordados en sus asignaturas.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-info-circle-fill text-success fs-3 me-2"></i>
+                <h3 class="m-0">Descripción Breve</h3>
+              </div>
+              <p class="text-secondary small leading-relaxed mb-0">
+                El proyecto se desarrollará durante el <strong>semestre 2026-2027</strong>, en el <strong>Colegio de Estudios Científicos y Tecnológicos del Estado de México (CECyTEM) plantel Ixtlahuaca</strong>, ubicado en el municipio de Ixtlahuaca, Estado de México. En él participarán los <strong>estudiantes de tercer semestre de la carrera Técnico en Programación</strong>, quienes aplicarán metodologías ágiles para codificar un framework que servirá como herramienta didáctica para potenciar el éxito académico y la consolidación de los contenidos de sus asignaturas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN GALERÍA DE VIDEOS -->
+  <section id="sec-galeria" class="page-section">
+    <div class="text-center py-3 bg-white border-bottom">
+      <h2 style="color: #4a342e; font-weight: 700; text-transform: uppercase; font-size: 24px; margin: 0;">Galería de Videos del Proyecto</h2>
+      <p class="text-muted small m-0 mt-1">Visualización automática de las actividades y evidencias escolares.</p>
+    </div>
+    <div class="hero-container container-fluid p-0">
+      <div id="carruselGaleriaVideos" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+        
+        <div class="carousel-indicators" style="z-index: 10;">
+          <button type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Video 1"></button>
+          <button type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide-to="1" aria-label="Video 2"></button>
+          <button type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide-to="2" aria-label="Video 3"></button>
+          <button type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide-to="3" aria-label="Video 4"></button>
+          <button type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide-to="4" aria-label="Video 5"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/SALA.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-item">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/GRADU.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-item">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/CECY.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-item">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/AG.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="carousel-item">
+            <video autoplay loop muted playsinline>
+              <source src="assets/img/JIJIJA.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselGaleriaVideos" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN COMPRENSIÓN LECTORA -->
+  <section id="sec-comprension" class="page-section">
+    <div class="content-section">
+      <div class="container">
+        <h2 class="text-center mb-4" style="color: #4a342e; font-weight: 700;">Ejercicios Interactivos de Comprensión Lectora</h2>
+
+        <!-- EJERCICIO 1: LECTURA DEL PERRO -->
+        <div class="card-custom card-lectura mb-4">
+          <h4>Ejercicio 1: Lectura de Comprensión - El perro que cuida a las ovejas</h4>
+          <div class="instruction-box">
+            <strong><i class="bi bi-info-circle"></i> Instrucciones:</strong> Lee con atención el siguiente texto breve. Después de leer, analiza la pregunta planteada y selecciona la opción que consideres correcta para comprobar tu respuesta.
+          </div>
+          <div class="reading-box">
+            En una granja vive Boby, un perro pastor de color café. Todas las mañanas, cuando sale el sol, Boby guía a las ovejas hacia el campo para que coman pasto fresco. Durante el día, se sienta en una colina para vigilar que ningún lobo se acerque. Al atardecer, las lleva de regreso al establo y se asegura de que todas estén a salvo antes de irse a dormir.
+          </div>
+          <p class="fw-bold">Pregunta 1: ¿Cuál es el trabajo principal de Boby en la granja?</p>
+          <div class="quiz-options">
+            <button class="btn-option" onclick="checkAnswer(this, false, 'feedback-l1')">A) Buscar comida para el dueño.</button>
+            <button class="btn-option" onclick="checkAnswer(this, true, 'feedback-l1')">B) Proteger y guiar a las ovejas.</button>
+            <button class="btn-option" onclick="checkAnswer(this, false, 'feedback-l1')">C) Dormir todo el día en la colina.</button>
+          </div>
+          <div id="feedback-l1" class="feedback-msg"></div>
+        </div>
+
+        <!-- EJERCICIO 2: LECTURA DEL SEMÁFORO -->
+        <div class="card-custom card-lectura mb-4">
+          <h4>Ejercicio 2: Lectura de Comprensión - El semáforo de la ciudad</h4>
+          <div class="instruction-box">
+            <strong><i class="bi bi-info-circle"></i> Instrucciones:</strong> Realiza una lectura comprensiva de la siguiente información sobre educación vial. Posteriormente, haz clic en la opción adecuada según lo indicado en el texto.
+          </div>
+          <div class="reading-box">
+            Los semáforos sirven para organizar el tráfico y evitar accidentes. Tienen tres luces: la roja significa detenerse, la amarilla indica precaución porque la luz va a cambiar, y la verde significa que se puede avanzar. Si todas las personas respetan estas señales, las calles son mucho más seguras para los autos y los peatones.
+          </div>
+          <p class="fw-bold">Pregunta 2: ¿Qué debes hacer cuando el semáforo está en color amarillo?</p>
+          <div class="quiz-options">
+            <button class="btn-option" onclick="checkAnswer(this, false, 'feedback-l2')">A) Acelerar lo más rápido posible.</button>
+            <button class="btn-option" onclick="checkAnswer(this, true, 'feedback-l2')">B) Tener precaución porque la luz cambiará.</button>
+            <button class="btn-option" onclick="checkAnswer(this, false, 'feedback-l2')">C) Bajarte del auto inmediatamente.</button>
+          </div>
+          <div id="feedback-l2" class="feedback-msg"></div>
+        </div>
+
+        <!-- EJERCICIO 3: FICHA COMPLETA LECTURA -->
+        <div class="card-custom card-lectura">
+          <h4>Ejercicio 3: Completa la oración observando la ficha</h4>
+          <div class="instruction-box">
+            <strong><i class="bi bi-info-circle"></i> Instrucciones:</strong> Observa la ficha ilustrada con los dibujos a continuación. Resuelve cada uno de los 5 reactivos seleccionando la opción correcta abajo para comprobar si tu respuesta es correcta o incorrecta.
+          </div>
+          
+          <div class="text-center my-4">
+            <img src="assets/img/comprension_ejercicio.jpg" alt="Ficha de Comprensión Lectora Ilustrada" class="img-fluid image-sheet">
+          </div>
+
+          <hr class="my-4">
+          <h5 class="fw-bold text-center mb-4" style="color: #4a342e;">Responde los ejercicios de la ficha aquí:</h5>
+
+          <div class="row g-4">
+            <!-- Reactivo 1 -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold">1. El pájaro está en la __.</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-img1')">a) jaula</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img1')">b) tina</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img1')">c) cama</button>
+                </div>
+                <div id="fb-img1" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- Reactivo 2 -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold">2. El perro juega con la __.</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img2')">a) hueso</button>
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-img2')">b) pelota</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img2')">c) rama</button>
+                </div>
+                <div id="fb-img2" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- Reactivo 3 -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold">3. El __ duerme en el sofá.</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-img3')">a) gato</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img3')">b) perico</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img3')">c) hormiga</button>
+                </div>
+                <div id="fb-img3" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- Reactivo 4 -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold">4. Emma lee un __.</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img4')">a) revista</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img4')">b) periódico</button>
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-img4')">c) libro</button>
+                </div>
+                <div id="fb-img4" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- Reactivo 5 -->
+            <div class="col-12">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold">5. Los niños juegan en el __.</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img5')">a) bosque</button>
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-img5')">b) parque</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-img5')">c) pelotas</button>
+                </div>
+                <div id="fb-img5" class="feedback-msg"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PENSAMIENTO MATEMÁTICO -->
+  <section id="sec-pensamiento" class="page-section">
+    <div class="content-section">
+      <div class="container">
+        <h2 class="text-center mb-4" style="color: #4a342e; font-weight: 700;">Ejercicios Interactivos de Pensamiento Matemático</h2>
+
+        <!-- FICHA ILUSTRADA DE MATEMÁTICAS -->
+        <div class="card-custom card-matematicas">
+          <h4>Divertimos Matemáticos Fáciles</h4>
+          <div class="instruction-box">
+            <strong><i class="bi bi-info-circle"></i> Instrucciones:</strong> Observa la lámina ilustrada de problemas matemático Resuelve los 3 ejercicios seleccionando la opción correcta en la parte inferior para validar tu respuesta
+          </div>
+
+          <!-- MUESTRA DE LA IMAGEN COMPLETA DE MATEMÁTICAS -->
+          <div class="text-center my-4">
+            <img src="assets/img/matematicas_ejercicio.jpg" alt="Divertimos Matemáticos Fáciles" class="img-fluid image-sheet">
+          </div>
+
+          <hr class="my-4">
+          <h5 class="fw-bold text-center mb-4" style="color: #4a342e;">Responde las preguntas de la lámina aquí:</h5>
+
+          <div class="row g-4">
+            
+            <!-- EJERCICIO 1: CANICAS EN JUEGO -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm h-100">
+                <p class="fw-bold mb-1">Ejercicio 1: Sumas y Restas</p>
+                <p class="small text-muted mb-3"><strong>Problema:</strong> Tienes 15 canicas en una bolsa. Te regalan 5 más, pero luego pierdes 3 en el juego. ¿Cuántas canicas te quedan en total?</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m1')">A) 15</button>
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-m1')">B) 17</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m1')">C) 20</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m1')">D) 12</button>
+                </div>
+                <div id="fb-m1" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- EJERCICIO 2: MONEDAS Y DINERO -->
+            <div class="col-md-6">
+              <div class="p-3 bg-white border rounded shadow-sm h-100">
+                <p class="fw-bold mb-1">Ejercicio 2: Monedas y Dinero</p>
+                <p class="small text-muted mb-3"><strong>Problema:</strong> Quieres comprar un refresco que cuesta $18 pesos y pagas con un billete de $50 pesos. ¿Cuánto cambio te tienen que dar?</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-m2')">A) $32 pesos</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m2')">B) $28 pesos</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m2')">C) $38 pesos</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m2')">D) $22 pesos</button>
+                </div>
+                <div id="fb-m2" class="feedback-msg"></div>
+              </div>
+            </div>
+
+            <!-- EJERCICIO 3: PATRÓN SENCILLO -->
+            <div class="col-12">
+              <div class="p-3 bg-white border rounded shadow-sm">
+                <p class="fw-bold mb-1">Ejercicio 3: Patrón Sencillo</p>
+                <p class="small text-muted mb-3"><strong>Problema:</strong> Observa los siguientes números: 5, 10, 15, 20, ... ¿Qué número sigue en la lista?</p>
+                <div class="quiz-options">
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m3')">A) 21</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m3')">B) 30</button>
+                  <button class="btn-option" onclick="checkAnswer(this, true, 'fb-m3')">C) 25</button>
+                  <button class="btn-option" onclick="checkAnswer(this, false, 'fb-m3')">D) 22</button>
+                </div>
+                <div id="fb-m3" class="feedback-msg"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PRINCIPAL DE MATERIAS (MENÚ DE SELECCIÓN) -->
+  <section id="sec-materias" class="page-section">
+    <div class="content-section">
+      <div class="container text-center">
+        <h2 class="mb-2" style="color: #4a342e; font-weight: 700; text-transform: uppercase;">Materias - Tercer Semestre</h2>
+        <p class="text-muted small mb-4">Haz clic en cualquier materia para ir a su página web correspondiente.</p>
+
+        <div class="row g-4 justify-content-center">
+          <!-- Materia 1 -->
+          <div class="col-md-4">
+            <div class="card-custom card-matematicas text-start" style="cursor: pointer;" onclick="showSection('sec-mat-1', document.querySelector('.custom-navbar .nav-link'))">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold" style="color: #4a342e;">Pensamiento Matemático III</h5>
+                <i class="bi bi-arrow-right fs-4 text-secondary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materia 2 -->
+          <div class="col-md-4">
+            <div class="card-custom card-comunicacion text-start" style="cursor: pointer;" onclick="showSection('sec-mat-2', document.querySelector('.custom-navbar .nav-link'))">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold" style="color: #4a342e;">Lengua y Comunicación III</h5>
+                <i class="bi bi-arrow-right fs-4 text-secondary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materia 3 -->
+          <div class="col-md-4">
+            <div class="card-custom card-ingles text-start" style="cursor: pointer;" onclick="showSection('sec-mat-3', document.querySelector('.custom-navbar .nav-link'))">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold" style="color: #4a342e;">Inglés III</h5>
+                <i class="bi bi-arrow-right fs-4 text-secondary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materia 4 -->
+          <div class="col-md-4">
+            <div class="card-custom card-ciencias text-start" style="cursor: pointer;" onclick="showSection('sec-mat-4', document.querySelector('.custom-navbar .nav-link'))">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold" style="color: #4a342e;">Física I / Ciencias Experimentales</h5>
+                <i class="bi bi-arrow-right fs-4 text-secondary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materia 5 -->
+          <div class="col-md-4">
+            <div class="card-custom card-humanidades text-start" style="cursor: pointer;" onclick="showSection('sec-mat-5', document.querySelector('.custom-navbar .nav-link'))">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="m-0 fw-bold" style="color: #4a342e;">Humanidades III</h5>
+                <i class="bi bi-arrow-right fs-4 text-secondary"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINAS INDIVIDUALES PARA CADA MATERIA (CON ENCABEZADO DECORADO, PIE DE PÁGINA Y ESPACIO LIBRE) -->
+<!-- ======================================================= -->
+  <!-- 1. PENSAMIENTO MATEMÁTICO III -->
+  <!-- ======================================================= -->
+  <section id="sec-mat-1" class="page-section">
+    <div class="subject-hero">
+      <div class="badge-semestre">Asignatura del Semestre</div>
+      <h1>Pensamiento Matemático III</h1>
+    </div>
+    <div class="content-section">
+      <div class="container" style="max-width: 1000px;">
+        <button class="btn btn-sm btn-outline-secondary mb-4 shadow-sm" onclick="showSection('sec-materias', this)">
+          <i class="bi bi-arrow-left"></i> Volver al Menú de Materias
+        </button>
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light rounded-3">
+          <h5 class="fw-bold text-dark mb-2">Meta educativa</h5>
+          <p class="text-secondary mb-0" style="line-height: 1.7; font-size: 14.5px;">
+            Aplique el lenguaje algebraico como herramienta para describir situaciones de la realidad y expresar relaciones matemáticas, y mediante procesos de intuición y razonamiento, logre explicar y resolver problemas.
+          </p>
+        </div>
+        <h4 class="fw-bold mb-3 text-dark">Propósitos Formativos y Contenidos</h4>
+        <table class="tabla-oficial-dgb" style="width: 100%; border-collapse: separate; border-spacing: 0 15px;">
+          <thead>
+            <tr class="text-uppercase text-muted small fw-bold">
+              <th style="width: 48%;">Propósitos formativos</th>
+              <th style="width: 52%;">Contenidos formativos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propósito 1 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>1.</strong> Aplica la aritmética y el manejo del álgebra para encontrar el valor de una incógnita en ecuaciones lineales que refieran a situaciones de interés.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Concepto de ecuación y ecuaciones lineales de primer grado</span>
+                    <a href="https://view.genially.com/6aeab39b8d6148c8c40de771" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Procedimiento de incógnita y forma estándar</span>
+                    <a href="https://view.genially.com/6aeabb402e7ebc924bd40e86" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 2 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>2.</strong> Aplica la aritmética y el manejo del álgebra para resolver ecuaciones lineales con dos incógnitas que refieran a situaciones de interés.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Ecuaciones lineales con dos incógnitas y solución</span>
+                    <a href="https://view.genially.com/6aeabf33aaf0ee56850298d9" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Ecuación de la recta y plano cartesiano (X, Y)</span>
+                    <a href="https://view.genially.com/6aeac0b7252653e48384ba24" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 3 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>3.</strong> Aplica la aritmética, el manejo del álgebra y el método gráfico para resolver sistemas de ecuaciones lineales que refieran a situaciones de interés.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Métodos algebraicos y determinantes</span>
+                    <a href="https://view.genially.com/6aeac7cb8d6148c8c4216f15" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Método gráfico y reducción</span>
+                    <a href="https://view.genially.com/6aeac95c8d6148c8c422cdaf" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 4 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>4.</strong> Aplica la aritmética y el manejo del álgebra para resolver ecuaciones cuadráticas que refieran a situaciones de interés.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Ecuaciones cuadráticas, forma general y completar cuadrados</span>
+                    <a href="https://view.genially.com/6b1047dcafd5daa8591c4f24" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 1:graficas</span>
+                    <a href="https://imgur.com/a/Imj9pa2" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 5 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>5.</strong> Expresa y resuelve diversas situaciones de interés a través de distintos tipos de ecuaciones para comprender su relevancia en otras áreas del conocimiento, fenómenos naturales o en distintas esferas de la vida humana.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1:solucion de ecuacion cuadratica</span>
+                    <a href="https://imgur.com/a/bmeUJjb" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Evaluacion de ecuacion cuadratica</span>
+                    <a href="https://imgur.com/a/Ml6tchp" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 6 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>6.</strong> Revisa el teorema del triángulo de Napoleón, considerándolo como un problema-meta para aplicar resultados de la geometría euclidiana.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Geometría plana, ángulos y Teorema de Pitágoras</span>
+                    <a href="https://imgur.com/a/nBZwIKa" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2:aplicacion de ecuaciones cuadraticas</span>
+                    <a href="https://imgur.com/a/1VTnTXt" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer style="background-color: #4a7c59;">
+      <div class="container text-white text-center py-3">
+        <p class="mb-1 fw-bold">Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+        <p class="mb-2">CECyTEM Plantel Ixtlahuaca</p>
+        <hr class="border-light my-2 w-50 mx-auto">
+        <p class="mb-0 small"><strong>Estudiante:</strong> Victor Manuel Carrillo Flores | <strong>Grupo:</strong> 304 | Lista No. 6</p>
+      </div>
+    </footer>
+  </section>
+
+<!-- ======================================================= -->
+  <!-- 2. LENGUA Y COMUNICACIÓN III -->
+  <!-- ======================================================= -->
+  <section id="sec-mat-2" class="page-section">
+    <div class="subject-hero" style="border-bottom-color: #d97724;">
+      <div class="badge-semestre">Asignatura del Semestre</div>
+      <h1>Lengua y Comunicación III</h1>
+    </div>
+    <div class="content-section">
+      <div class="container" style="max-width: 1000px;">
+        <button class="btn btn-sm btn-outline-secondary mb-4 shadow-sm" onclick="showSection('sec-materias', this)">
+          <i class="bi bi-arrow-left"></i> Volver al Menú de Materias
+        </button>
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light rounded-3">
+          <h5 class="fw-bold text-dark mb-2">Meta educativa</h5>
+          <p class="text-secondary mb-0" style="line-height: 1.7; font-size: 14.5px;">
+            Explore y experimente con los movimientos y géneros literarios como manifestaciones culturales, para apropiarse de los diferentes elementos discursivos.
+          </p>
+        </div>
+        <h4 class="fw-bold mb-3 text-dark">Propósitos Formativos y Contenidos</h4>
+        <table class="tabla-oficial-dgb" style="width: 100%; border-collapse: separate; border-spacing: 0 15px;">
+          <thead>
+            <tr class="text-uppercase text-muted small fw-bold">
+              <th style="width: 48%;">Propósitos formativos</th>
+              <th style="width: 52%;">Contenidos formativos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propósito 1 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>1.</strong> Analiza la información extraída de un texto para darle sentido desde sus conocimientos previos y toma postura frente a lo expuesto por quien lo escribió.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Sentido global del texto e intención del autor</span>
+                    <a href="https://view.genially.com/6aeaccbcb976ea7163c1a595" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Pensamiento crítico en la lectura</span>
+                    <a href="https://view.genially.com/6aeacd841523921db45542a4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 2 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>2.</strong> Reconoce, mediante la lectura, los diversos movimientos literarios para comprender sus particularidades.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Movimientos literarios (Barroco, Neoclasicismo, Realismo)</span>
+                    <a href="https://view.genially.com/6aead19a8d6148c8c4291d27" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Realismo mágico, vanguardias y paráfrasis</span>
+                    <a href="https://view.genially.com/6aead8c71523921db460a160" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 3 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>3.</strong> Lee los géneros literarios para analizar su papel como forma de involucrar perspectivas de diversa índole.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Géneros literarios: Novela, Cuento y Poesía</span>
+                    <a href="https://view.genially.com/6aeae2d61523921db4686fa5" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Drama, teatro y ensayo literario</span>
+                    <a href="https://view.genially.com/6aeae3d81523921db4691590" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 4 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>4.</strong> Identifica lecturas de subgéneros narrativos y sus elementos discursivos a partir de la lectura.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Subgéneros narrativos (suspenso, terror, ciencia ficción)</span>
+                    <a href="https://view.genially.com/6b104b30a179b6335d13f87b" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Autoficción, neorrealismo y elementos discursivos</span>
+                    <a href="https://view.genially.com/6b104c3ecb2048d98e495b9c" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 5 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>5.</strong> Analiza fragmentos de poesía, a los que da lectura en voz alta, para valorar las figuras retóricas.
+                </div>
+              </td>
+             
+               
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 6 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>6.</strong> Comprende las características de la reseña crítica para realizar una composición basada en uno de los movimientos literarios.
+                </div>
+              </td>
+             
+                
+              
+            </tr>
+            <!-- Propósito 7 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>7.</strong> Realiza la exposición oral formal (en un coloquio, un simposio o en foros presenciales o virtuales) de una reseña, para explicar y compartir su análisis crítico.
+                </div>
+              </td>
+              
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Ejecución de exposición oral y seguimiento</span>
+                    <a href="https://imgur.com/a/e6gaqMW" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer style="background-color: #d97724;">
+      <div class="container text-white text-center py-3">
+        <p class="mb-1 fw-bold">Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+        <p class="mb-2">CECyTEM Plantel Ixtlahuaca</p>
+        <hr class="border-light my-2 w-50 mx-auto">
+        <p class="mb-0 small"><strong>Estudiante:</strong> Victor Manuel Carrillo Flores | <strong>Grupo:</strong> 304 | Lista No. 6</p>
+      </div>
+    </footer>
+  </section>
+
+<!-- ======================================================= -->
+  <!-- 3. INGLÉS III -->
+  <!-- ======================================================= -->
+  <section id="sec-mat-3" class="page-section">
+    <div class="subject-hero" style="border-bottom-color: #6b5b95;">
+      <div class="badge-semestre">Asignatura del Semestre</div>
+      <h1>Inglés III</h1>
+    </div>
+    <div class="content-section">
+      <div class="container" style="max-width: 1000px;">
+        <button class="btn btn-sm btn-outline-secondary mb-4 shadow-sm" onclick="showSection('sec-materias', this)">
+          <i class="bi bi-arrow-left"></i> Volver al Menú de Materias
+        </button>
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light rounded-3">
+          <h5 class="fw-bold text-dark mb-2">Meta educativa</h5>
+          <p class="text-secondary mb-0" style="line-height: 1.7; font-size: 14.5px;">
+            Participe en intercambios sociales básicos, exprese ideas sobre experiencias personales y amplíe su repertorio comunicativo en contextos cotidianos escolares y comunitarios.
+          </p>
+        </div>
+        <h4 class="fw-bold mb-3 text-dark">Propósitos Formativos y Contenidos</h4>
+        <table class="tabla-oficial-dgb" style="width: 100%; border-collapse: separate; border-spacing: 0 15px;">
+          <thead>
+            <tr class="text-uppercase text-muted small fw-bold">
+              <th style="width: 48%;">Propósitos formativos</th>
+              <th style="width: 52%;">Contenidos formativos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propósito 1 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>1.</strong> Habla sobre rutinas pasadas y recientes en la vida cotidiana (describe lo que hizo en días recientes o durante la semana).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Pasado simple (verbos regulares) y expresiones de tiempo</span>
+                    <a href="https://view.genially.com/6aeae81cb034464824fe944f" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Preguntas, negaciones y rutinas escolares/hogar</span>
+                    <a href="https://view.genially.com/6aeaf227a10110929cd5d634" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 2 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>2.</strong> Comparte experiencias personales recientes (cuenta qué ha hecho y con quién).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Presente perfecto (Have/has + past participle)</span>
+                    <a href="https://view.genially.com/6aeaf5505e5690b923ed0e83" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Uso de "Already", "Yet" y "Just"</span>
+                    <a href="https://gamma.app/docs/Already-y-just-pequenas-palabras-grandes-pistas-ckfv1l63y089j9f" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 3 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>3.</strong> Describe lugares conocidos y actividades que se pueden realizar ahí (da información y recomendaciones básicas).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Preposiciones de lugar (between, next to, in front of, behind)</span>
+                    <a href="https://gamma.app/docs/Prepositions-of-place-uj8o5mjpqh9cak7" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Lugares públicos y naturales (city hall, forest, river, etc.)</span>
+                    <a href="https://gamma.app/docs/Places-around-us-3ycw093og9n2aoz" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 4 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>4.</strong> Habla sobre hábitos, frecuencia y preferencias en la vida cotidiana (compara lo que hacen, eligen o prefieren las personas en diferentes momentos o contextos).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Adjetivos comparativos y superlativos (Video)</span>
+                    <a href="JJI.mp4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Adverbios de frecuencia y like + noun / verb-ing</span>
+                    <a href="https://gamma.app/docs/MISSION-classroom-rules-n93wv0ibmi9dysh" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 5 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>5.</strong> Habla sobre responsabilidades y normas en la casa, la escuela o la comunidad (expresa obligación y prohibición).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Uso de verbos modales Must / Mustn't</span>
+                    <a href="https://gamma.app/docs/MISSION-classroom-rules-n93wv0ibmi9dysh" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Have to / don't have to, reglas y convivencia</span>
+                    <a href="https://gamma.app/docs/MISSION-classroom-rules-n93wv0ibmi9dysh" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 6 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>6.</strong> Pide, da y entiende instrucciones más completas (orienta a otra persona para hacer algo o llegar a un lugar).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Imperativos para dar indicaciones y conectores secuenciales</span>
+                    <a href="https://imgur.com/a/b734e0b" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 7 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>7.</strong> Relata eventos cotidianos y su secuencia (cuenta algo que pasó usando conectores simples).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Pasado simple (verbos irregulares básicos) y conectores</span>
+                    <a href="https://imgur.com/a/k81a6ZI
+                    " target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 8 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>8.</strong> Consolida lo aprendido mediante actividades significativas y producción guiada (aplica estructuras clave en tareas contextualizadas, orales y escritas).
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Revisión de presente perfecto, pasado simple y modales</span>
+                    <a href="https://imgur.com/a/UsaIDVm" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                 
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer style="background-color: #6b5b95;">
+      <div class="container text-white text-center py-3">
+        <p class="mb-1 fw-bold">Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+        <p class="mb-2">CECyTEM Plantel Ixtlahuaca</p>
+        <hr class="border-light my-2 w-50 mx-auto">
+        <p class="mb-0 small"><strong>Estudiante:</strong> Victor Manuel Carrillo Flores | <strong>Grupo:</strong> 304 | Lista No. 6</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- 4. FÍSICA I / CIENCIAS NATURALES, EXPERIMENTALES Y TECNOLOGÍA III -->
+  <!-- ======================================================= -->
+  <section id="sec-mat-4" class="page-section">
+    <div class="subject-hero" style="border-bottom-color: #2e7d32;">
+      <div class="badge-semestre">Asignatura del Semestre</div>
+      <h1>Física I / Ciencias Naturales, Experimentales y Tecnología III</h1>
+    </div>
+    <div class="content-section">
+      <div class="container" style="max-width: 1000px;">
+        <button class="btn btn-sm btn-outline-secondary mb-4 shadow-sm" onclick="showSection('sec-materias', this)">
+          <i class="bi bi-arrow-left"></i> Volver al Menú de Materias
+        </button>
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light rounded-3">
+          <h5 class="fw-bold text-dark mb-2">Meta educativa</h5>
+          <p class="text-secondary mb-0" style="line-height: 1.7; font-size: 14.5px;">
+            Construya explicaciones sobre fenómenos naturales que subyacen a la estructura y función de sistemas o esferas terrestres, y comprenda su importancia para la existencia de la vida en la Tierra, así como la relevancia de las acciones humanas para su cuidado.
+          </p>
+        </div>
+        <h4 class="fw-bold mb-3 text-dark">Propósitos Formativos y Contenidos</h4>
+        <table class="tabla-oficial-dgb" style="width: 100%; border-collapse: separate; border-spacing: 0 15px;">
+          <thead>
+            <tr class="text-uppercase text-muted small fw-bold">
+              <th style="width: 48%;">Propósitos formativos</th>
+              <th style="width: 52%;">Contenidos formativos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propósito 1 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>1.</strong> Comprende a la Tierra como un sistema, a partir del análisis de los subsistemas que lo conforman y sus interacciones.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: La Tierra como sistema, hidrósfera y atmósfera</span>
+                    <a href="https://gamma.app/docs/La-Tierra-como-sistema-sgb7n4hrxneut3f" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Litósfera y biósfera</span>
+                    <a href="https://gamma.app/docs/La-aventura-de-Lito-y-Bio-f9uveejvq014y44" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 2 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>2.</strong> Aplica el conocimiento sobre los estados de agregación y clasificación de la materia, propiedades de los cuerpos y temperatura para explicar las capas, composición e interacción de la hidrósfera y atmósfera.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Capas, composición química y ciclo del agua</span>
+                    <a href="https://gamma.app/docs/Mision-laboratorio-de-la-Tierra-fd51r95w0mt5u18" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Estados de agregación, clima y tiempo atmosférico</span>
+                    <a href="https://gamma.app/docs/Estados-de-agregacion-de-la-materia-np23mb8v5p58mnr" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 3 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>3.</strong> Analiza los flujos de materia y energía que suceden en los ecosistemas y entre las esferas terrestres, para comprender la importancia de la cadena trófica y el concepto de equilibrio ecológico.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Ecosistemas, biodiversidad, bióticos/abióticos y cadena trófica</span>
+                    <a href="https://gamma.app/docs/Un-ecosistema-cambia-pero-todo-esta-conectado-uiekrfda9pg41cc" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Flujos energéticos, productividad, ciclos y equilibrio ecológico</span>
+                    <a href="https://gamma.app/docs/La-energia-recorre-toda-la-naturaleza-iy9nwts9hhvtlsa" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 4 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>4.</strong> Analiza la estructura de una reacción química para comprender su importancia como proceso de transformación de la materia.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Concepto y estructura de una reacción química</span>
+                    <a href="https://gamma.app/docs/Una-reaccion-quimica-transforma-la-materia-4bvpk9lx4becdxx" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Ecuaciones químicas y simbología utilizada</span>
+                    <a href="https://gamma.app/docs/Ecuaciones-quimicas-y-simbologia-0bkemd46v753jzh" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 5 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>5.</strong> Comprende la importancia del oxígeno para la vida en la Tierra a partir del análisis del proceso de oxigenación de la atmósfera primitiva y la intervención de los organismos fotosintéticos.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Atmósfera reductora según Oparin-Haldane</span>
+                    <a href="https://gamma.app/docs/La-atmosfera-primitiva-segun-Oparin-Haldane-n9gubo3xxqam3my" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Ciclo biogeoquímico del oxígeno y formación de óxidos</span>
+                    <a href="https://gamma.app/docs/Linea-del-tiempo-del-oxigeno-y-los-oxidos-yfh172rz2hvmiu4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 6 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>6.</strong> Comprende el proceso general de la fotosíntesis y su importancia para la transferencia de energía en la cadena trófica, así como para la captura del dióxido de carbono y la liberación de oxígeno.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Fotosíntesis: fase luminosa y ciclo de Calvin (Video)</span>
+                    <a href="Ken.mp4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 7 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>7.</strong> Analiza la dinámica de los subsistemas terrestres y la actividad humana, para comprender el concepto de deterioro ambiental, sus escalas y manifestaciones.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Deterioro Ambiental(calentamiento, efecto invernadero, biodiversidad)</span>
+                    <a href="https://gamma.app/docs/Deterioro-ambiental-4pyo8i81en4zz7k" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 8 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>8.</strong> Construye explicaciones sobre innovaciones tecnológicas que utilizan el conocimiento de los subsistemas terrestres para reducir el deterioro ambiental.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: contaminacion visual</span>
+                    <a href="https://gamma.app/docs/Rescata-la-ciudad-de-la-contaminacion-visual-l68b6lnkmrl8r4i" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Aplicaciones tecnológicas para reducir el deterioro ambiental</span>
+                    <a href="https://canva.link/mpis9mbk2m3orbn" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer style="background-color: #2e7d32;">
+      <div class="container text-white text-center py-3">
+        <p class="mb-1 fw-bold">Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+        <p class="mb-2">CECyTEM Plantel Ixtlahuaca</p>
+        <hr class="border-light my-2 w-50 mx-auto">
+        <p class="mb-0 small"><strong>Estudiante:</strong> Victor Manuel Carrillo Flores | <strong>Grupo:</strong> 304 | Lista No. 6</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- 5. HUMANIDADES III / PENSAMIENTO FILOSÓFICO Y HUMANIDADES III -->
+  <!-- ======================================================= -->
+  <section id="sec-mat-5" class="page-section">
+    <div class="subject-hero" style="border-bottom-color: #c25975;">
+      <div class="badge-semestre">Asignatura del Semestre</div>
+      <h1>Humanidades III</h1>
+    </div>
+    <div class="content-section">
+      <div class="container" style="max-width: 1000px;">
+        <button class="btn btn-sm btn-outline-secondary mb-4 shadow-sm" onclick="showSection('sec-materias', this)">
+          <i class="bi bi-arrow-left"></i> Volver al Menú de Materias
+        </button>
+        <div class="card p-4 mb-4 shadow-sm border-0 bg-light rounded-3">
+          <h5 class="fw-bold text-dark mb-2">Meta educativa</h5>
+          <p class="text-secondary mb-0" style="line-height: 1.7; font-size: 14.5px;">
+            Desarrolle capacidades para analizar, debatir e intervenir en su realidad desde una praxis que problematice el hacer como expresión de autonomía, cuidado y creación. Se promueve una comprensión crítica que posibilite la transformación de la vida en común, que cuestione el poder y abra posibilidades de justicia, de expresión artística y de sentido en la existencia.
+          </p>
+        </div>
+        <h4 class="fw-bold mb-3 text-dark">Propósitos Formativos y Contenidos</h4>
+        <table class="tabla-oficial-dgb" style="width: 100%; border-collapse: separate; border-spacing: 0 15px;">
+          <thead>
+            <tr class="text-uppercase text-muted small fw-bold">
+              <th style="width: 48%;">Propósitos formativos</th>
+              <th style="width: 52%;">Contenidos formativos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Propósito 1 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>1.</strong> Fortalece con rigor su capacidad argumentativa al aplicar herramientas filosóficas para la construcción, análisis y evaluación de argumentos. Además, propicia espacios de debate en donde ensaya la persuasión argumentativa.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Experiencia, ontología y asombro</span>
+                    <a href="https://gamma.app/docs/Experiencia-ontologia-y-asombro-quh3kkuf0gkfixy" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Lógica, argumentos, falacias, debate y lenguaje</span>
+                    <a href="#" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 2 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>2.</strong> Desarrolla una comprensión crítica sobre los problemas de Filosofía política, a través de un análisis argumentado, para cuestionar las situaciones de la realidad social contemporánea.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Ética, moral y dilemas filosóficos</span>
+                    <a href="https://gamma.app/docs/Arbol-de-la-etica-y-la-moral-vp2ffqadwux81t4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Dilemas morales y valores en la sociedad mexicana</span>
+                    <a href="https://gamma.app/docs/El-panal-de-las-decisiones-dificiles-0edm3ow55bvp5v5" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 3 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>3.</strong> Promueve una reflexión crítica sobre la cultura contemporánea y su influencia en la vida cotidiana, a partir del análisis del Arte y las categorías estéticas desde la perspectiva filosófica.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Hay leyes en los valores</span>
+                    <a href="#" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Filosofía y arte, estética, arte digital y corporalidad</span>
+                    <a href="#" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <!-- Propósito 4 -->
+            <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>4.</strong> Integra saberes filosóficos y perspectivas humanistas para elaborar reflexiones argumentadas sobre problemas contemporáneos, considerando sus implicaciones éticas, sociales y culturales, reconociéndose como capaz de transformar la realidad a través de los ejercicios de pensamiento.
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: Bioética y posturas tecnológicas/científicas</span>
+                    <a href="https://gamma.app/docs/Bioetica-decidir-sobre-la-vida-con-responsabilidad-o1w6l5267aq9yk4" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: Feminismos en México y pensamiento complejo</span>
+                    <a href="https://gamma.app/docs/Flor-de-feminismos-en-Mexico-6rl4ygl5z1i1d0h" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <tr>
+              <td class="align-top pe-3">
+                <div class="caja-proposito-verde" style="background-color: #557967; color: white; padding: 18px; border-radius: 6px; font-size: 14px;">
+                  <strong>5.</strong>Integra saberes filosoficos y perspectivas humanistas para elaborar reflexiones argumentadas sobre los prroblemas contenporaneos de la ontologia, la etica, la bioetica, la perspectiva de genero la
+                </div>
+              </td>
+              <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 1: construyendo el futuro desde la praxis transformadora</span>
+                    <a href="https://gamma.app/docs/Praxis-transformadora-q0m2wbezm8hfa49" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span class="small text-secondary">• Trabajo 2: investigacion de identidad</span>
+                    <a href="https://gamma.app/docs/Que-es-la-identidad-x9c8bome2v464zt" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+                  </div>
+                     <td class="align-top ps-3">
+                <div class="columna-contenidos" style="background: #ffffff; padding: 18px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                  <div class="item-contenido-row" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee;">
+                    <span class="small text-secondary">• Trabajo 3  :praxis transformadora esquema mariposa</span>
+                    <a href="https://ibb.co/8nsCGKdk+-e" target="_blank" class="btn-ingresar-genially" style="background-color: #8c2a45; color: white; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; text-decoration: none;"><i class="bi bi-box-arrow-up-right"></i> Ingresa aquí</a>
+              
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+  </section>
+  
+  
+    
+  <!-- PIE DE PÁGINA GENERAL (FOOTER) -->
+  <footer>
+    <div class="container">
+      <p class="mb-1 fw-bold">Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+      <p class="mb-2">CECyTEM Plantel Ixtlahuaca</p>
+      <hr class="border-secondary my-2 w-50 mx-auto">
+      <p class="mb-1"><strong>Estudiante:</strong> Victor Manuel Carrillo Flores</p>
+      <p class="mb-1"><strong>Especialidad:</strong> Técnico en Programación | <strong>Grupo:</strong> 304 | <strong>No. de Lista:</strong> 6</p>
+      <p class="mb-0 text-white-50 small">Proyecto Laboral Semestre 2026-2027</p>
+    </div>
+  </footer>
+
+  <!-- JS Bootstrap -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- SCRIPTS INTERACTIVOS -->
+  <script>
+    // Cambiar de sección activa
+    function showSection(sectionId, element) {
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(sec => sec.classList.remove('active-section'));
+
+      const navLinks = document.querySelectorAll('.custom-navbar .nav-link');
+      navLinks.forEach(link => link.classList.remove('active'));
+
+      document.getElementById(sectionId).classList.add('active-section');
+      if (element) {
+        element.classList.add('active');
+      }
+      
+      // Subir al inicio de la página al cambiar
+      window.scrollTo(0, 0);
+    }
+
+    // Verificar si la opción seleccionada es correcta o incorrecta
+    function checkAnswer(button, isCorrect, feedbackId) {
+      const feedback = document.getElementById(feedbackId);
+      
+      if (isCorrect) {
+        feedback.textContent = '¡Correcto! 🎉 Excelente trabajo.';
+        feedback.className = 'feedback-msg feedback-correct';
+      } else {
+        feedback.textContent = 'Incorrecto ❌. Inténtalo de nuevo.';
+        feedback.className = 'feedback-msg feedback-incorrect';
+      }
+    }
+  </script>
+</body>
+
+</html>

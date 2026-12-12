@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio de sesión - CECyTEM</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #d0e1fd;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    header {
+        width: 100%;
+        background: #2e86de;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .banner-img {
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        display: block;
+    }
+    main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+    .login-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 360px;
+    }
+    .login-box img.logo-icon {
+        width: 70px;
+        margin-bottom: 10px;
+    }
+    .progress-container {
+        background-color: #e9ecef;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 20px;
+        width: 100%;
+        margin: 15px 0 20px 0;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .progress-bar {
+        background-color: #28a745;
+        height: 100%;
+        width: 100%;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        line-height: 20px;
+        text-align: center;
+    }
+    table { width: 100%; }
+    td { padding: 8px 0; text-align: left; }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background-color: #f1f8ff;
+        box-sizing: border-box;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #2e86de;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    button:hover { background-color: #20558a; }
+    footer {
+        background: #222;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        font-size: 14px;
+    }
+    .video-footer {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        opacity: 0.35;
+        z-index: 0;
+    }
+    .footer-content {
+        max-width: 1000px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+    .redes-sociales {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+    }
+    .redes-sociales a {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(51, 51, 51, 0.8);
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+    .redes-sociales a:hover { background: #2e86de; }
+    .redes-sociales img { width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="vn.jpeg" alt="Encabezado CECyTEM" class="banner-img">
+</header>
+
+<main>
+    <div class="login-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Icono Login" class="logo-icon">
+        <h2 style="margin-bottom: 5px;">¡Bienvenido al Sistema!</h2>
+        <p style="font-size: 13px; color: #666; margin-top: 0;">Ingresa tus datos para continuar</p>
+
+        <div style="text-align: left; font-size: 12px; font-weight: bold; color: #444;">Estado del Sistema:</div>
+        <div class="progress-container">
+            <div class="progress-bar">100% Cargado</div>
+        </div>
+
+        <form id="formulario">
+            <table>
+                <tr><td><label for="usuario">Usuario:</label></td></tr>
+                <tr><td><input type="text" id="usuario" placeholder="Ej. Victor" required></td></tr>
+                <tr><td><label for="contrasena">Contraseña:</label></td></tr>
+                <tr><td><input type="password" id="contrasena" placeholder="Ej. 1234" required></td></tr>
+            </table>
+            <button type="submit">
+                <img src="https://cdn-icons-png.flaticon.com/512/709/709586.png" width="16" alt="Icono"> Ingresar
+            </button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <video class="video-footer" autoplay loop muted playsinline>
+        <source src="libro.mp4" type="video/mp4">
+    </video>
+    <div class="footer-content">
+        <p><b>Autor:</b> Víctor Manuel Carrillo Flores &nbsp;|&nbsp; <b>Carrera:</b> Técnico en Programación &nbsp;|&nbsp; <b>Grupo:</b> 304</p>
+        <div class="redes-sociales">
+            <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> CodeBook VN</a>
+            <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"> @victor_code304</a>
+            <a href="#" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"> @VMCF_Programacion</a>
+        </div>
+        <p style="font-size: 11px; color: #ddd; margin-top: 5px;">CECyTEM Plantel Ixtlahuaca &copy; 2026 - Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("formulario").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        const usuario = document.getElementById("usuario").value;
+        const contrasena = document.getElementById("contrasena").value;
+
+        // Credenciales de acceso
+        if (usuario === "Victor" && contrasena === "1234") {
+            // Al poner usuario y contraseña correctos, te manda directo a tu portafolio (index.html)
+            window.location.href = "index.html";
+        } else {
+            alert("Usuario o contraseña incorrectos. Intenta con Victor y 1234.");
+        }
+    });
+</script>
+
+</body>
+</html>
